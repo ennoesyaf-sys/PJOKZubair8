@@ -1,0 +1,1263 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Latihan PSAS PJOK VIII</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: satu soal per layar, bilah aksi tetap di bawah (ibu jari), palet soal di lembar geser. Warna lembut agar nyaman di mata. */
+:root{
+  --bg:#EDF1EF;--card:#F8FAF9;--fg:#1F2B28;--muted:#546560;--line:#C7D3CE;
+  --accent:#2D5F8B;--accent-soft:#DCE8F2;--on-accent:#F8FAF9;
+  --ok:#1F6B45;--ok-soft:#DCEFE3;--bad:#9F3B2B;--bad-soft:#F6E2DD;--warn:#7A5A0E;--warn-soft:#F3E9CF;
+  --font:"Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ar:"Amiri","Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#11181A;--card:#192225;--fg:#E2E9E6;--muted:#9DADA7;--line:#2E3C40;
+    --accent:#8DB8E6;--accent-soft:#1F3140;--on-accent:#0E1A24;
+    --ok:#7CCB9B;--ok-soft:#173326;--bad:#F0A394;--bad-soft:#3A201B;--warn:#E3C06B;--warn-soft:#352C14;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11181A;--card:#192225;--fg:#E2E9E6;--muted:#9DADA7;--line:#2E3C40;
+  --accent:#8DB8E6;--accent-soft:#1F3140;--on-accent:#0E1A24;
+  --ok:#7CCB9B;--ok-soft:#173326;--bad:#F0A394;--bad-soft:#3A201B;--warn:#E3C06B;--warn-soft:#352C14;
+  color-scheme:dark;
+}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:1rem;line-height:1.55;padding-bottom:7rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+button,input{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:44rem;margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* tombol */
+.btn{min-height:3.1rem;padding:0 1.1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;transition:background .15s,border-color .15s}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.big{min-height:3.5rem;width:100%;font-size:1.1rem}
+.btn.sm{min-height:2.75rem;padding:0 .9rem}
+.btn.sq{width:3.25rem;padding:0;font-size:1.5rem}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding-block:.55rem}
+.prog{min-width:0;display:grid;gap:.35rem}
+.prog-t{font-size:.95rem;white-space:nowrap}
+.meter{height:.5rem;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.timer{min-width:5.3rem;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:.25rem .55rem;background:var(--card);display:flex;flex-direction:column;line-height:1.15}
+.timer small{font-size:.72rem;color:var(--muted)}
+.timer b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.timer.t-warn{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.timer.t-warn small{color:inherit}
+.timer.t-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.timer.t-bad small{color:inherit}
+
+/* kartu */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1rem}
+main{padding-top:1rem}
+.q{display:grid;gap:.9rem}
+.chip{justify-self:start;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:.25rem .65rem;border-radius:99px}
+.tip{font-size:.9rem;color:var(--muted);margin-top:-.4rem}
+.pass{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;display:grid;gap:.55rem}
+.pass .pl{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pass h3{font-size:1.05rem;line-height:1.35}
+.pass .pb{display:grid;gap:.6rem;font-size:1rem}
+.qt{font-size:1.2rem;line-height:1.6;text-wrap:pretty}
+.ar{font-family:var(--ar);font-size:1.4em;line-height:1.9;direction:rtl;unicode-bidi:isolate}
+.note{background:var(--warn-soft);color:var(--warn);border:1.5px solid var(--warn);border-radius:12px;padding:.75rem 1rem;margin-bottom:.9rem;font-weight:700}
+
+/* pilihan */
+.opts{display:grid;gap:.65rem}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.8rem .85rem;min-height:3.4rem;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:disabled{cursor:default;color:inherit}
+.opt .lt{flex:none;width:2rem;height:2rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.9rem;background:var(--card)}
+.opts.mc .opt .lt{border-radius:8px}
+.opt .ot{display:grid;gap:.2rem;padding-top:.15rem;min-width:0;overflow-wrap:anywhere}
+.opts.two .opt{justify-content:center;align-items:center;text-align:center;font-weight:700;font-size:1.1rem;min-height:3.75rem}
+.opts.two .opt .ot{justify-items:center;padding-top:0}
+.tag{font-size:.82rem;font-weight:700}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .lt{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--fg)}
+.opt.ok .lt{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.ok .tag{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--fg)}
+.opt.bad .lt{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.opt.bad .tag{color:var(--bad)}
+.opt.miss{border:1.5px dashed var(--ok);color:var(--fg)}
+.opt.miss .tag{color:var(--ok)}
+
+/* petunjuk dan umpan balik */
+.hint{background:var(--warn-soft);border:1.5px solid var(--warn);border-radius:12px;padding:.8rem 1rem;scroll-margin-bottom:7rem}
+.hint b{color:var(--warn)}
+.fb{border:1.5px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.5rem;scroll-margin-top:5.5rem;scroll-margin-bottom:7rem}
+.fb h2{font-size:1.15rem}
+.fb .key{font-size:.95rem}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}
+.fb.ok h2{color:var(--ok)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.bad h2{color:var(--bad)}
+.fb.none{background:var(--warn-soft);border-color:var(--warn)}
+.fb.none h2{color:var(--warn)}
+.fb p:last-child{text-wrap:pretty}
+
+/* bilah bawah */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-top:.65rem;padding-bottom:calc(.65rem + env(safe-area-inset-bottom,0px))}
+.bar-in{display:grid;grid-template-columns:auto 1fr 1.5fr;gap:.6rem}
+
+/* mulai */
+.start{padding-top:2rem}
+.start .wrap{display:grid;gap:1.1rem}
+.eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:1.65rem;line-height:1.25;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .5rem;text-align:center;display:grid}
+.facts b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.facts span{font-size:.85rem;color:var(--muted)}
+.form{display:grid;gap:.5rem}
+.form label{font-weight:700;margin-top:.4rem}
+.form label small{font-weight:400;color:var(--muted)}
+.form input{width:100%;box-sizing:border-box;min-height:3.25rem;padding:0 .9rem;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+.form input:focus{border-color:var(--accent)}
+.err{color:var(--bad);font-weight:700}
+.date,.fine{font-size:.9rem;color:var(--muted)}
+.form .btn{margin-top:.7rem}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.95rem}
+.parts li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem .1rem;border-bottom:1px solid var(--line)}
+
+/* hasil */
+.res{padding-top:1.5rem}
+.res .wrap{display:grid;gap:1rem}
+.who{color:var(--muted);font-size:.95rem}
+.score{display:flex;align-items:baseline;gap:.5rem}
+.score b{font-size:4rem;line-height:1;font-variant-numeric:tabular-nums}
+.score span{color:var(--muted)}
+.rows{display:grid;gap:.9rem}
+.row{display:grid;gap:.35rem}
+.row div:first-child{display:flex;justify-content:space-between;gap:1rem}
+.row .meter i.ok{background:var(--ok)}
+.badge{display:inline-block;background:var(--warn-soft);color:var(--warn);border:1.5px solid var(--warn);border-radius:99px;padding:.1rem .7rem;font-weight:700;font-size:.9rem}
+.acts{display:grid;gap:.6rem}
+.copybox{width:100%;box-sizing:border-box;min-height:7rem;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:.7rem}
+h3{font-size:1rem}
+
+/* lembar daftar soal */
+.scrim{position:fixed;inset:0;background:rgba(8,14,13,.55);z-index:70}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:88%;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;border:1px solid var(--line);padding-top:1rem;padding-bottom:calc(1.2rem + env(safe-area-inset-bottom,0px))}
+.d-in{max-width:44rem;margin:0 auto;display:grid;gap:1rem}
+.d-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.d-head h2{font-size:1.2rem}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.1rem,1fr));gap:.5rem;margin-top:.5rem}
+.pn{min-height:3.1rem;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;position:relative;display:grid;place-items:center;line-height:1.1}
+.pn small{font-size:.7rem;font-weight:700}
+.pn.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.pn.sel{border-color:var(--accent);background:var(--accent-soft)}
+.pn.cur{outline:3px solid var(--accent);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.85rem;color:var(--muted)}
+.seg{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.seg .btn{flex:1;min-width:5rem}
+.seg .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+
+@media (max-width:380px){
+  .top-in{gap:.5rem}
+  .timer{min-width:4.7rem}
+  .btn.sq{width:2.9rem}
+  .opts.two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<div id="app"></div>
+<noscript>Halaman ini membutuhkan JavaScript.</noscript>
+<script>
+var PASS={};
+var DATA=[
+ {
+  "t": "pg",
+  "b": 1,
+  "tp": "Bab I · Kinematika dan kinetika",
+  "q": "Cabang ilmu yang mempelajari “apa” dari gerak, yaitu jarak, kecepatan, dan percepatan tanpa membahas penyebabnya, disebut ....",
+  "h": "Awalan “kine” berarti gerak. Ilmu ini hanya mengukur geraknya.",
+  "e": "Kinematika mengukur gerak: berapa jauh dan berapa cepat. Kinetika membahas penyebab gerak, yaitu gaya. Mudahnya: kinematika = “apa yang terjadi”, kinetika = “mengapa terjadi”.",
+  "o": [
+   "anatomi",
+   "kinetika",
+   "fisiologi",
+   "kinematika"
+  ],
+  "k": "D"
+ },
+ {
+  "t": "pg",
+  "b": 1,
+  "tp": "Bab I · Jenis gerak",
+  "q": "Salto di senam lantai adalah gerak berputar pada porosnya. Jenis gerak ini disebut ....",
+  "h": "Gerak berputar mengelilingi suatu poros.",
+  "e": "Gerak angular adalah gerak berputar pada poros, seperti salto. Linier itu lurus, kurvilinier itu melengkung seperti lintasan lompat jauh.",
+  "o": [
+   "linier",
+   "statis",
+   "angular",
+   "kurvilinier"
+  ],
+  "k": "C"
+ },
+ {
+  "t": "pg",
+  "b": 1,
+  "tp": "Bab I · Gaya",
+  "q": "Dorongan otot, sendi, dan tulang yang berasal dari dalam tubuh atlet termasuk gaya ....",
+  "h": "Gaya ini lahir dari tubuh sendiri.",
+  "e": "Gaya internal lahir dari tubuh sendiri (otot, sendi, tulang). Gaya eksternal datang dari luar, seperti gravitasi, gesekan, dan hambatan udara.",
+  "o": [
+   "gesekan",
+   "internal",
+   "gravitasi",
+   "eksternal"
+  ],
+  "k": "B"
+ },
+ {
+  "t": "pg",
+  "b": 1,
+  "tp": "Bab I · Rumus gaya",
+  "q": "Bola bermassa 0,5 kg ditendang sehingga mengalami percepatan 20 m/s². Besar gaya tendangan tersebut adalah ....",
+  "h": "Gunakan F = m × a.",
+  "e": "F = m × a = 0,5 × 20 = 10 N. Semakin besar massa atau percepatan, semakin besar gaya yang diperlukan.",
+  "o": [
+   "10 N",
+   "40 N",
+   "2,5 N",
+   "20,5 N"
+  ],
+  "k": "A"
+ },
+ {
+  "t": "pg",
+  "b": 2,
+  "tp": "Bab II · Gerak parabola",
+  "q": "Lintasan lengkung bola basket saat ditembakkan ke ring terbentuk dari gabungan gerak mendatar dan gerak naik-turun akibat gravitasi. Gerak ini disebut gerak ....",
+  "h": "Lintasannya seperti busur pelangi.",
+  "e": "Gerak parabola = gerak mendatar + gerak naik-turun karena gravitasi. Contohnya tembakan bola basket, lompat jauh, dan lempar lembing.",
+  "o": [
+   "getaran",
+   "parabola",
+   "melingkar",
+   "lurus beraturan"
+  ],
+  "k": "B"
+ },
+ {
+  "t": "pg",
+  "b": 2,
+  "tp": "Bab II · Gerak proyektil",
+  "q": "Sebuah bola dilempar dari tanah dan jatuh di tanah yang sama tinggi. Sudut lemparan yang memberi jarak terjauh adalah ....",
+  "h": "Pilih sudut di tengah-tengah antara datar (0°) dan tegak lurus (90°).",
+  "e": "Pada tanah rata, sudut sekitar 45° memberi jarak terjauh. Jika terlalu landai bola cepat jatuh, jika terlalu tegak bola hanya naik lalu kembali.",
+  "o": [
+   "15°",
+   "30°",
+   "45°",
+   "90°"
+  ],
+  "k": "C"
+ },
+ {
+  "t": "pg",
+  "b": 2,
+  "tp": "Bab II · Fase lompat jauh",
+  "q": "Urutan fase lompat jauh yang benar adalah ....",
+  "h": "Atlet harus punya kecepatan dulu sebelum bisa melompat.",
+  "e": "Berlari mengumpulkan kecepatan, lepas landas (tolakan) mengubahnya menjadi lompatan, lalu melayang di udara, dan terakhir mendarat.",
+  "o": [
+   "lepas landas, berlari, mendarat, melayang",
+   "berlari, melayang, lepas landas, mendarat",
+   "mendarat, berlari, lepas landas, melayang",
+   "berlari, lepas landas, melayang, mendarat"
+  ],
+  "k": "D"
+ },
+ {
+  "t": "pg",
+  "b": 2,
+  "tp": "Bab II · Putaran bola",
+  "q": "Pemain memukul bola dengan putaran ke depan (topspin). Akibatnya bola cenderung ....",
+  "h": "Putaran ke depan menekan bola ke bawah.",
+  "e": "Topspin menekan bola ke bawah sehingga jatuh lebih cepat. Backspin membuat bola melayang lebih lama, sedangkan sidespin membuat lintasan melengkung ke samping.",
+  "o": [
+   "jatuh lebih cepat",
+   "melayang lebih lama",
+   "melengkung ke samping",
+   "tidak jatuh sama sekali"
+  ],
+  "k": "A"
+ },
+ {
+  "t": "pg",
+  "b": 3,
+  "tp": "Bab III · Pengertian strategi gerak",
+  "q": "Strategi gerak dalam permainan adalah ....",
+  "h": "Strategi itu ‘rencana bermain’.",
+  "e": "Strategi gerak adalah cara memakai gerakan untuk mencapai tujuan dalam permainan, baik perorangan maupun beregu. Pemanasan dan peraturan adalah hal yang berbeda.",
+  "o": [
+   "kegiatan memanaskan tubuh sebelum bertanding",
+   "alat khusus yang dipakai oleh pemain cadangan",
+   "aturan resmi yang dibuat oleh federasi olahraga",
+   "cara memakai gerak untuk mencapai tujuan permainan"
+  ],
+  "k": "D"
+ },
+ {
+  "t": "pg",
+  "b": 3,
+  "tp": "Bab III · Komponen strategi",
+  "q": "Memilih posisi berdiri dan area yang dijaga di lapangan termasuk komponen strategi gerak yang disebut ....",
+  "h": "Pikirkan ‘di mana’ pemain berada.",
+  "e": "Empat komponen strategi: ruang (di mana), waktu (kapan), aksi (melakukan apa), dan koordinasi tim (bersama siapa).",
+  "o": [
+   "aksi",
+   "waktu",
+   "ruang",
+   "koordinasi tim"
+  ],
+  "k": "C"
+ },
+ {
+  "t": "pg",
+  "b": 3,
+  "tp": "Bab III · Jenis permainan",
+  "q": "Bola voli dan bulu tangkis termasuk kelompok permainan ....",
+  "h": "Kedua permainan itu dipisahkan oleh jaring di tengah lapangan.",
+  "e": "Permainan net dibatasi jaring: bola voli dan bulu tangkis. Permainan invasi: sepak bola dan bola basket. Permainan lapangan: kasti dan softball.",
+  "o": [
+   "net",
+   "invasi",
+   "atletik",
+   "lapangan"
+  ],
+  "k": "A"
+ },
+ {
+  "t": "pg",
+  "b": 3,
+  "tp": "Bab III · Menyusun strategi",
+  "q": "Langkah pertama dalam menyusun strategi gerak adalah ....",
+  "h": "Sebelum merencanakan cara, kamu perlu tahu mau ke mana.",
+  "e": "Urutannya: tentukan tujuan, analisis situasi, kenali keterampilan yang dibutuhkan, lalu sesuaikan strategi ketika permainan berubah.",
+  "o": [
+   "mengganti pemain",
+   "menentukan tujuan",
+   "menilai hasil pertandingan",
+   "menyesuaikan strategi saat bermain"
+  ],
+  "k": "B"
+ },
+ {
+  "t": "pg",
+  "b": 4,
+  "tp": "Bab IV · Modifikasi peralatan",
+  "q": "Sekolah mengganti bola voli dengan balon agar siswa pemula lebih mudah dan aman bermain. Tujuan modifikasi tersebut adalah ....",
+  "h": "Balon ringan dan tidak menyakitkan.",
+  "e": "Modifikasi peralatan dilakukan agar lebih banyak orang bisa ikut bermain dengan aman dan senang. Alat dibuat lebih ringan, lebih besar, atau lebih lembut.",
+  "o": [
+   "menghapus semua peraturan",
+   "membuat alat permainan menjadi lebih mahal",
+   "membuat permainan lebih aman dan mudah diikuti",
+   "mengurangi jumlah pemain yang boleh ikut serta"
+  ],
+  "k": "C"
+ },
+ {
+  "t": "pg",
+  "b": 4,
+  "tp": "Bab IV · Modifikasi peraturan",
+  "q": "Sebelum memodifikasi peraturan sebuah permainan, langkah yang perlu dilakukan lebih dulu adalah ....",
+  "h": "Kamu tidak bisa mengubah sesuatu yang belum kamu pahami.",
+  "e": "Pahami dulu peraturan standar, lalu cari alasan perubahan, diskusikan, rancang, uji coba, dan evaluasi.",
+  "o": [
+   "menghapus sistem skor",
+   "memahami peraturan standar",
+   "mengganti seluruh peraturan",
+   "meminta pemain keluar lapangan"
+  ],
+  "k": "B"
+ },
+ {
+  "t": "pg",
+  "b": 4,
+  "tp": "Bab IV · Fair play",
+  "q": "Rafi mengaku bahwa sentuhan bolanya yang membuat bola keluar lapangan, padahal wasit tidak melihat. Sikap Rafi mencerminkan ....",
+  "h": "Dia berani mengaku walau tidak ketahuan.",
+  "e": "Mengakui kesalahan tanpa dipaksa adalah wujud kejujuran, salah satu nilai fair play. Kecurangan dan egoisme justru kebalikannya.",
+  "o": [
+   "egoisme",
+   "kejujuran",
+   "kecurangan",
+   "sikap acuh"
+  ],
+  "k": "B"
+ },
+ {
+  "t": "pg",
+  "b": 4,
+  "tp": "Bab IV · Partisipasi aktif",
+  "q": "Partisipasi aktif dalam pelajaran PJOK berarti ....",
+  "h": "Ikut serta bukan sekadar datang.",
+  "e": "Partisipasi aktif adalah ikut terlibat dengan badan, pikiran, dan perasaan. Hadir saja atau hanya menonton belum disebut aktif.",
+  "o": [
+   "mencatat skor tanpa ikut bermain",
+   "menonton teman yang sedang bermain",
+   "hanya hadir dan duduk di tepi lapangan",
+   "terlibat dengan fisik, pikiran, dan perasaan"
+  ],
+  "k": "D"
+ },
+ {
+  "t": "pg",
+  "b": 5,
+  "tp": "Bab V · Aktivitas jasmani",
+  "q": "Menurut WHO, aktivitas jasmani adalah ....",
+  "h": "Kata kuncinya: otot dan energi.",
+  "e": "Aktivitas jasmani adalah setiap gerakan tubuh yang dihasilkan otot rangka dan memerlukan energi. Berjalan ke sekolah pun termasuk.",
+  "o": [
+   "gerakan tubuh oleh otot rangka yang memakai energi",
+   "kegiatan duduk tenang untuk memulihkan tenaga tubuh",
+   "waktu istirahat setelah beraktivitas berat sepanjang hari",
+   "kegiatan olahraga yang hanya dilakukan dalam pertandingan resmi"
+  ],
+  "k": "A"
+ },
+ {
+  "t": "pg",
+  "b": 5,
+  "tp": "Bab V · Denyut nadi maksimal",
+  "q": "Denyut nadi maksimal (DNM) remaja berusia 14 tahun menurut rumus 220 − usia adalah ... denyut per menit.",
+  "h": "Kurangi 220 dengan usia.",
+  "e": "DNM = 220 − 14 = 206 denyut per menit.",
+  "o": [
+   "186",
+   "196",
+   "206",
+   "214"
+  ],
+  "k": "C"
+ },
+ {
+  "t": "pg",
+  "b": 5,
+  "tp": "Bab V · Menghitung nadi",
+  "q": "Nadi Dina dihitung selama 15 detik dan terhitung 35 denyut. Denyut nadi Dina per menit adalah ....",
+  "h": "Satu menit sama dengan 4 kali 15 detik.",
+  "e": "35 × 4 = 140 denyut per menit. Menghitung 15 detik lalu dikali 4 adalah cara cepat mengukur nadi.",
+  "o": [
+   "35",
+   "70",
+   "210",
+   "140"
+  ],
+  "k": "D"
+ },
+ {
+  "t": "pg",
+  "b": 5,
+  "tp": "Bab V · Dosis latihan remaja",
+  "q": "Frekuensi aktivitas jasmani yang dianjurkan bagi remaja adalah ....",
+  "h": "Tidak setiap hari, tetapi juga tidak jarang.",
+  "e": "Remaja dianjurkan berlatih 3–5 kali per minggu, 30–60 menit, dengan intensitas 60–80% DNM.",
+  "o": [
+   "3–5 kali per minggu",
+   "satu kali dalam satu bulan",
+   "satu kali dalam setahun penuh",
+   "tujuh kali setiap hari tanpa jeda"
+  ],
+  "k": "A"
+ },
+ {
+  "t": "pg",
+  "b": 6,
+  "tp": "Bab VI · Karbohidrat",
+  "q": "Energi yang dilepas perlahan dan tahan lama berasal dari karbohidrat kompleks, misalnya ....",
+  "h": "Karbohidrat kompleks ada di makanan pokok dan umbi, bukan di makanan manis.",
+  "e": "Nasi merah, ubi, dan gandum adalah karbohidrat kompleks: dicerna pelan sehingga energi tahan lama. Gula, sirup, dan permen adalah karbohidrat sederhana yang cepat habis.",
+  "o": [
+   "nasi merah",
+   "sirup manis",
+   "permen cokelat",
+   "minuman bersoda"
+  ],
+  "k": "A"
+ },
+ {
+  "t": "pg",
+  "b": 6,
+  "tp": "Bab VI · Protein",
+  "q": "Sumber protein hewani ditunjukkan oleh ....",
+  "h": "Cari yang berasal dari hewan.",
+  "e": "Telur berasal dari hewan sehingga disebut protein hewani. Tempe, tahu, dan kacang hijau adalah protein nabati dari tumbuhan.",
+  "o": [
+   "tahu",
+   "tempe",
+   "telur",
+   "kacang hijau"
+  ],
+  "k": "C"
+ },
+ {
+  "t": "pg",
+  "b": 6,
+  "tp": "Bab VI · Vitamin",
+  "q": "Kelompok vitamin yang larut dalam lemak adalah ....",
+  "h": "Singkatan hafalannya: ADEK.",
+  "e": "Vitamin A, D, E, dan K larut lemak dan bisa disimpan tubuh. Vitamin B dan C larut air, mudah terbuang, dan perlu dikonsumsi setiap hari.",
+  "o": [
+   "B dan C",
+   "B, C, dan D",
+   "C, E, dan K",
+   "A, D, E, dan K"
+  ],
+  "k": "D"
+ },
+ {
+  "t": "pg",
+  "b": 6,
+  "tp": "Bab VI · Berat badan ideal",
+  "q": "Nadia memiliki tinggi badan 160 cm. Berat badan idealnya menurut rumus BBI = (TB − 100) − 10% × (TB − 100) adalah ... kg.",
+  "h": "Hitung dulu TB − 100, lalu kurangi 10% dari hasilnya.",
+  "e": "TB − 100 = 60. Sepuluh persen dari 60 adalah 6. BBI = 60 − 6 = 54 kg.",
+  "o": [
+   "50",
+   "54",
+   "60",
+   "64"
+  ],
+  "k": "B"
+ },
+ {
+  "t": "pg",
+  "b": 6,
+  "tp": "Bab VI · Label gizi",
+  "q": "Pada label informasi gizi kemasan, singkatan %AKG berarti ....",
+  "h": "Persen ini membandingkan kandungan gizi dengan kebutuhan harian.",
+  "e": "AKG adalah Angka Kecukupan Gizi, yaitu kebutuhan zat gizi harian. %AKG menunjukkan berapa persen kebutuhan harian yang dipenuhi satu sajian.",
+  "o": [
+   "persen asupan kalori global",
+   "persen ambang kandungan garam",
+   "persentase angka kecukupan gizi",
+   "persentase aturan konsumsi gula"
+  ],
+  "k": "C"
+ },
+ {
+  "t": "mcma",
+  "b": 1,
+  "tp": "Bab I · Jenis gerak",
+  "q": "Pasangan jenis gerak dan contohnya yang benar adalah ....",
+  "h": "Tiga pasangan benar. Satu pasangan mencampur gerak lurus dengan gerak berputar.",
+  "e": "Linier = lurus, angular = berputar, kurvilinier = melengkung. Berputar pada palang tunggal adalah gerak angular, bukan linier.",
+  "o": [
+   "Angular: salto di senam lantai",
+   "Linier: lari cepat di lintasan lurus",
+   "Linier: gerak berputar pada palang tunggal",
+   "Kurvilinier: lintasan melayang pada lompat jauh"
+  ],
+  "k": [
+   "A",
+   "B",
+   "D"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 1,
+  "tp": "Bab I · Latihan fisik",
+  "q": "Pasangan latihan fisik dan contohnya yang benar adalah ....",
+  "h": "Cocokkan latihan dengan tujuannya. Satu pasangan tertukar.",
+  "e": "Kekuatan dilatih dengan squat dan push-up, kecepatan dengan sprint, daya tahan dengan jogging dan berenang. Kelentukan dilatih dengan peregangan, bukan sprint.",
+  "o": [
+   "Kecepatan: lari sprint",
+   "Kelentukan: lari sprint",
+   "Kekuatan: squat dan push-up",
+   "Daya tahan: jogging dan berenang"
+  ],
+  "k": [
+   "A",
+   "C",
+   "D"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 1,
+  "tp": "Bab I · Gaya eksternal",
+  "q": "Yang termasuk gaya eksternal dalam aktivitas olahraga adalah ....",
+  "h": "Gaya eksternal datang dari luar tubuh.",
+  "e": "Gravitasi, gesekan, dan hambatan udara berasal dari luar tubuh. Kontraksi otot paha berasal dari dalam tubuh sehingga termasuk gaya internal.",
+  "o": [
+   "gravitasi",
+   "hambatan udara",
+   "kontraksi otot paha",
+   "gesekan antara sepatu dan lantai"
+  ],
+  "k": [
+   "A",
+   "B",
+   "D"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 2,
+  "tp": "Bab II · Gerak parabola",
+  "q": "Yang termasuk contoh gerak parabola dalam olahraga adalah ....",
+  "h": "Cari yang lintasannya melengkung seperti busur.",
+  "e": "Lompat jauh, tembakan bola basket, dan lempar lembing berlintasan lengkung seperti busur. Lari cepat di lintasan lurus berlintasan lurus.",
+  "o": [
+   "lompat jauh",
+   "lempar lembing",
+   "tembakan bola basket ke ring",
+   "lari cepat di lintasan lurus"
+  ],
+  "k": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 2,
+  "tp": "Bab II · Stabilitas",
+  "q": "Pernyataan yang benar tentang kestabilan tubuh adalah ....",
+  "h": "Tiga pernyataan benar. Satu pernyataan bertentangan dengan alas tumpuan.",
+  "e": "Alas lebar, titik berat rendah, dan garis gravitasi di dalam alas tumpuan membuat tubuh stabil. Kaki rapat justru mempersempit alas sehingga lebih mudah goyah.",
+  "o": [
+   "Alas tumpuan yang lebih lebar membuat tubuh lebih stabil",
+   "Pusat gravitasi yang lebih rendah membuat tubuh lebih stabil",
+   "Garis gravitasi sebaiknya tetap berada di dalam alas tumpuan",
+   "Berdiri dengan kaki rapat lebih stabil daripada kaki terbuka"
+  ],
+  "k": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 2,
+  "tp": "Bab II · Keseimbangan dinamis",
+  "q": "Yang termasuk contoh keseimbangan dinamis adalah ....",
+  "h": "Dinamis berarti seimbang sambil bergerak.",
+  "e": "Keseimbangan dinamis dijaga saat tubuh bergerak. Berdiri diam dengan satu kaki adalah keseimbangan statis.",
+  "o": [
+   "bersepeda di jalan lurus",
+   "berjalan di atas balok titian",
+   "berdiri diam dengan satu kaki",
+   "menggiring bola sambil berlari"
+  ],
+  "k": [
+   "A",
+   "B",
+   "D"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 3,
+  "tp": "Bab III · Manfaat strategi",
+  "q": "Manfaat menyusun strategi gerak dalam permainan adalah ....",
+  "h": "Tiga manfaat benar. Satu pernyataan terlalu berlebihan.",
+  "e": "Strategi membantu penampilan, keputusan cepat, hemat energi, dan menyesuaikan diri dengan situasi. Strategi tidak menggantikan latihan.",
+  "o": [
+   "tenaga dipakai lebih hemat",
+   "penampilan menjadi lebih baik",
+   "pemain tidak perlu berlatih lagi",
+   "keputusan dapat diambil lebih cepat"
+  ],
+  "k": [
+   "A",
+   "B",
+   "D"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 3,
+  "tp": "Bab III · Permainan invasi",
+  "q": "Yang termasuk permainan invasi adalah ....",
+  "h": "Ciri invasi: tim masuk ke daerah lawan.",
+  "e": "Permainan invasi: tim menyerbu area lawan untuk mencetak gol atau poin. Bulu tangkis adalah permainan net.",
+  "o": [
+   "futsal",
+   "sepak bola",
+   "bola basket",
+   "bulu tangkis"
+  ],
+  "k": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 4,
+  "tp": "Bab IV · Nilai fair play",
+  "q": "Sikap yang menunjukkan fair play adalah ....",
+  "h": "Fair play = bermain jujur dan adil.",
+  "e": "Fair play meliputi kejujuran, sportivitas, menghormati lawan dan wasit, kerja sama, tanggung jawab, dan pengendalian diri. Menang dengan segala cara bertentangan dengan sportivitas.",
+  "o": [
+   "menang dengan segala cara",
+   "menghormati lawan dan wasit",
+   "mengendalikan emosi saat kalah",
+   "mengakui kesalahan dengan jujur"
+  ],
+  "k": [
+   "B",
+   "C",
+   "D"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 4,
+  "tp": "Bab IV · Contoh modifikasi alat",
+  "q": "Contoh modifikasi peralatan agar semua siswa dapat bermain dengan aman adalah ....",
+  "h": "Modifikasi membuat alat lebih ringan dan aman.",
+  "e": "Balon, botol plastik, dan kardus membuat alat lebih ringan dan aman. Bola yang lebih berat dan keras malah menambah risiko cedera.",
+  "o": [
+   "memakai raket dari kardus",
+   "membuat pemukul kasti dari botol plastik",
+   "memakai balon sebagai pengganti bola voli",
+   "mengganti bola dengan bola yang lebih berat dan keras"
+  ],
+  "k": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 5,
+  "tp": "Bab V · Manfaat aktivitas di alam",
+  "q": "Manfaat aktivitas jasmani di alam terbuka bagi remaja adalah ....",
+  "h": "Satu pernyataan adalah kebalikan dari manfaat.",
+  "e": "Aktivitas di alam menurunkan stres, membantu tidur, dan menguatkan otot dan tulang. Aktivitas jasmani justru membantu meningkatkan daya tahan tubuh.",
+  "o": [
+   "mengurangi stres",
+   "memperkuat otot dan tulang",
+   "membantu tidur lebih nyenyak",
+   "membuat daya tahan tubuh menurun"
+  ],
+  "k": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 5,
+  "tp": "Bab V · Menjaga lingkungan",
+  "q": "Sikap yang tepat untuk menjaga lingkungan saat beraktivitas di alam adalah ....",
+  "h": "Prinsipnya: jangan meninggalkan jejak.",
+  "e": "Bawa pulang sampahmu, jangan merusak tumbuhan, dan kurangi plastik sekali pakai dengan botol isi ulang. Membuang sampah ke semak-semak mencemari alam.",
+  "o": [
+   "tidak merusak tumbuhan",
+   "memakai botol minum isi ulang",
+   "membuang sampah ke semak-semak",
+   "membawa kembali sampah milik sendiri"
+  ],
+  "k": [
+   "A",
+   "B",
+   "D"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 6,
+  "tp": "Bab VI · Makanan sehat",
+  "q": "Ciri makanan sehat adalah ....",
+  "h": "Tiga ciri benar. Satu ciri justru ciri makanan kurang sehat.",
+  "e": "Makanan sehat bergizi seimbang, kaya serat, minim olahan, dan rendah gula serta garam. Makanan yang sangat banyak diolah cenderung kurang sehat.",
+  "o": [
+   "kaya serat",
+   "gizinya seimbang",
+   "rendah gula dan garam",
+   "sangat banyak diolah dan ditambah perisa"
+  ],
+  "k": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 6,
+  "tp": "Bab VI · Risiko pola makan",
+  "q": "Risiko kesehatan akibat pola makan yang tidak sehat adalah ....",
+  "h": "Pilih penyakit yang dipicu pola makan, bukan manfaat.",
+  "e": "Pola makan tidak sehat dapat memicu obesitas, hipertensi, dan diabetes tipe 2. Tulang kuat justru didukung oleh gizi seimbang.",
+  "o": [
+   "obesitas",
+   "hipertensi",
+   "diabetes tipe 2",
+   "tulang menjadi lebih kuat"
+  ],
+  "k": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ {
+  "t": "mcma",
+  "b": 6,
+  "tp": "Bab VI · Protein nabati",
+  "q": "Yang termasuk sumber protein nabati adalah ....",
+  "h": "Nabati = berasal dari tumbuhan.",
+  "e": "Tempe, tahu, dan kacang merah berasal dari kedelai atau kacang-kacangan, yaitu tumbuhan. Ikan adalah protein hewani.",
+  "o": [
+   "tahu",
+   "ikan",
+   "tempe",
+   "kacang merah"
+  ],
+  "k": [
+   "A",
+   "C",
+   "D"
+  ]
+ },
+ {
+  "t": "bs",
+  "b": 1,
+  "tp": "Bab I · Kinematika dan kinetika",
+  "q": "Kinetika mempelajari jarak dan kecepatan gerak, sedangkan kinematika mempelajari gaya penyebab gerak.",
+  "h": "Ingat: kinematika = mengukur geraknya.",
+  "e": "Salah. Terbalik. Kinematika mempelajari gerak (jarak, kecepatan, percepatan), sedangkan kinetika mempelajari gaya penyebabnya.",
+  "k": "S"
+ },
+ {
+  "t": "bs",
+  "b": 1,
+  "tp": "Bab I · Biomekanika",
+  "q": "Biomekanika adalah ilmu yang menerapkan prinsip mekanika pada gerak tubuh.",
+  "h": "Bio = hidup, mekanika = ilmu gerak dan gaya.",
+  "e": "Benar. Biomekanika dipakai, misalnya, untuk mencari cara terbaik menendang bola atau melompat.",
+  "k": "B"
+ },
+ {
+  "t": "bs",
+  "b": 2,
+  "tp": "Bab II · Keseimbangan dinamis",
+  "q": "Keseimbangan dinamis adalah kemampuan menjaga keseimbangan saat tubuh bergerak.",
+  "h": "Dinamis = bergerak.",
+  "e": "Benar. Contohnya menggiring bola sambil berlari. Keseimbangan dinamis lebih sulit daripada keseimbangan statis.",
+  "k": "B"
+ },
+ {
+  "t": "bs",
+  "b": 2,
+  "tp": "Bab II · Pusat gravitasi",
+  "q": "Semakin tinggi pusat gravitasi tubuh, semakin stabil tubuh tersebut.",
+  "h": "Bayangkan menumpuk beban di atas: mudah roboh atau tidak?",
+  "e": "Salah. Semakin rendah pusat gravitasi, semakin stabil tubuh. Itu sebabnya pemain menekuk lutut saat bertahan.",
+  "k": "S"
+ },
+ {
+  "t": "bs",
+  "b": 3,
+  "tp": "Bab III · Strategi gerak",
+  "q": "Strategi gerak hanya dapat dipakai dalam permainan beregu dan tidak berlaku pada olahraga perorangan.",
+  "h": "Pikirkan pelari yang mengatur tenaganya.",
+  "e": "Salah. Strategi juga dipakai dalam olahraga perorangan, misalnya mengatur ritme lari atau menentukan awalan lompat jauh.",
+  "k": "S"
+ },
+ {
+  "t": "bs",
+  "b": 4,
+  "tp": "Bab IV · Modifikasi peraturan",
+  "q": "Membatasi sentuhan bola, misalnya maksimal tiga sentuhan, termasuk modifikasi peraturan agar lebih banyak pemain terlibat.",
+  "h": "Bola harus berpindah ke teman lain.",
+  "e": "Benar. Dengan batas sentuhan, bola tidak dikuasai satu orang sehingga semua pemain ikut bermain.",
+  "k": "B"
+ },
+ {
+  "t": "bs",
+  "b": 5,
+  "tp": "Bab V · Aktivitas di alam",
+  "q": "Plogging adalah aktivitas berlari sambil memungut sampah.",
+  "h": "Jogging digabung dengan kegiatan peduli lingkungan.",
+  "e": "Benar. Plogging menggabungkan jogging dengan memungut sampah, jadi tubuh sehat dan lingkungan bersih.",
+  "k": "B"
+ },
+ {
+  "t": "bs",
+  "b": 5,
+  "tp": "Bab V · Keselamatan",
+  "q": "Hiking tidak memerlukan perlengkapan keselamatan karena hanya berjalan kaki.",
+  "h": "Jalur alam bisa licin, berbatu, dan cuacanya berubah.",
+  "e": "Salah. Hiking tetap memerlukan sepatu yang sesuai, air minum, pelindung cuaca, dan perlengkapan keselamatan lain.",
+  "k": "S"
+ },
+ {
+  "t": "bs",
+  "b": 6,
+  "tp": "Bab VI · Air",
+  "q": "Air menyusun sekitar 60–70% tubuh manusia, sehingga tubuh perlu cukup minum.",
+  "h": "Tubuh kita sebagian besar adalah air.",
+  "e": "Benar. Air menyusun sekitar 60–70% tubuh dan penting untuk banyak fungsi, jadi cukup minum itu wajib.",
+  "k": "B"
+ },
+ {
+  "t": "bs",
+  "b": 6,
+  "tp": "Bab VI · Lemak",
+  "q": "Lemak jenuh adalah lemak sehat yang boleh dikonsumsi sebanyak mungkin, sedangkan lemak tak jenuh harus dibatasi.",
+  "h": "Ingat: lemak tak jenuh dikenal sebagai lemak ‘baik’.",
+  "e": "Salah. Terbalik. Lemak tak jenuh adalah lemak sehat, sedangkan lemak jenuh perlu dibatasi.",
+  "k": "S"
+ }
+];
+</script>
+<script>
+(function(){
+"use strict";
+var TOTAL=DATA.length,LIMIT=3600000,KEY="pjok8-psas-latihan-v1";
+var SEC={
+  pg:{c:"A",n:"Pilihan Ganda",tip:"Pilih satu jawaban."},
+  mcma:{c:"B",n:"Pilihan Ganda Kompleks",tip:"Pilih semua jawaban yang benar."},
+  bs:{c:"C",n:"Benar / Salah",tip:"Pilih Benar atau Salah."}
+};
+var LET=["A","B","C","D"];
+var ui={drawer:false,confirm:null,err:"",copyFail:false};
+var focusSel=null,scrollTo=null;
+var app=document.getElementById("app");
+
+function fresh(k){k=k||{};return {v:1,view:"start",name:k.name||"",kelas:k.kelas||"",startAt:0,endAt:0,endedAt:0,cur:0,ans:{},pend:{},hint:{},done:false,reason:"",font:k.font||0,theme:k.theme||"auto"};}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.v===1)return o;}}catch(e){}return null;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var st=load()||fresh();
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function hasSel(s){return Array.isArray(s)?s.length>0:!!s;}
+function grade(it,sel){
+  if(it.t==="mcma"){return Array.isArray(sel)&&sel.slice().sort().join(",")===it.k.slice().sort().join(",");}
+  return sel===it.k;
+}
+function qs(n){
+  var a=st.ans[n];
+  if(a)return {done:true,sel:a.sel,ok:a.ok};
+  if(st.done)return {done:true,sel:null,ok:false,none:true};
+  return {done:false,sel:st.pend[n]};
+}
+function fmt(ms){ms=Math.max(0,ms);var s=Math.ceil(ms/1000),m=Math.floor(s/60);s=s%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function fmtDur(ms){var s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+" mnt "+(s%60)+" dtk";}
+function tcls(rem){return rem<=300000?" t-bad":rem<=600000?" t-warn":"";}
+function answeredCount(){return Object.keys(st.ans).length;}
+function applySettings(){
+  var r=document.documentElement;
+  r.style.fontSize=(st.font===1?20:st.font===-1?16:18)+"px";
+  if(st.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",st.theme);
+}
+
+/* ---------- tampilan ---------- */
+function vStart(){
+  var d=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  return '<main class="gut start"><div class="wrap">'+
+  '<p class="eyebrow">Kelas VIII · Semester ganjil</p>'+
+  '<h1>Latihan PSAS PJOK</h1>'+
+  '<div class="facts"><div><b>50</b><span>soal</span></div><div><b>60</b><span>menit</span></div><div><b>2</b><span>poin per soal</span></div></div>'+
+  '<form id="f" class="card form" autocomplete="off" novalidate>'+
+  '<label for="nama">Nama</label>'+
+  '<input id="nama" type="text" value="'+esc(st.name)+'" placeholder="Tulis nama lengkap" autocomplete="name" enterkeyhint="next">'+
+  '<label for="kelas">Kelas <small>(boleh dikosongkan)</small></label>'+
+  '<input id="kelas" type="text" value="'+esc(st.kelas)+'" placeholder="Contoh: VIII A" enterkeyhint="done">'+
+  (ui.err?'<p class="err" role="alert">'+ui.err+'</p>':'')+
+  '<p class="date">'+d+'</p>'+
+  '<button class="btn pri big" type="submit">Mulai mengerjakan</button>'+
+  '<p class="fine">Waktu 60 menit mulai berjalan saat tombol ditekan.</p>'+
+  '</form>'+
+  '<ul class="parts"><li><span>A · Pilihan Ganda</span><b>25 soal</b></li><li><span>B · Pilihan Ganda Kompleks</span><b>15 soal</b></li><li><span>C · Benar / Salah</span><b>10 soal</b></li></ul>'+
+  '</div></main>';
+}
+
+function vOpts(it,s){
+  var list=it.t==="bs"?[["B","Benar"],["S","Salah"]]:it.o.map(function(t,j){return [LET[j],t];});
+  var out='<div class="opts'+(it.t==="mcma"?" mc":"")+(it.t==="bs"?" two":"")+'" role="group" aria-label="Pilihan jawaban">';
+  list.forEach(function(p){
+    var L=p[0];
+    var sel=it.t==="mcma"?(Array.isArray(s.sel)&&s.sel.indexOf(L)>=0):s.sel===L;
+    var isKey=it.t==="mcma"?it.k.indexOf(L)>=0:it.k===L;
+    var cls="opt",tag="";
+    if(s.done){
+      if(isKey&&sel){cls+=" ok";tag="✓ Benar";}
+      else if(!isKey&&sel){cls+=" bad";tag="✕ Salah";}
+      else if(isKey){cls+=" miss";tag=it.t==="mcma"?"Seharusnya dipilih":"Jawaban benar";}
+    }else if(sel){cls+=" sel";}
+    var badge=it.t==="bs"?"":'<span class="lt" aria-hidden="true">'+L+'</span>';
+    out+='<button type="button" class="'+cls+'" data-act="pick" data-v="'+L+'" aria-pressed="'+(sel?"true":"false")+'"'+(s.done?" disabled":"")+'>'+badge+
+      '<span class="ot"><span>'+p[1]+'</span>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</span></button>';
+  });
+  return out+'</div>';
+}
+
+function vFb(it,s){
+  if(!s.done)return "";
+  var keyTxt=it.t==="mcma"?it.k.join(", "):it.t==="bs"?(it.k==="B"?"Benar":"Salah"):it.k;
+  var cls,head;
+  if(s.none){cls="fb none";head="Tidak dijawab";}
+  else if(s.ok){cls="fb ok";head="✓ Jawaban benar";}
+  else{cls="fb bad";head="✕ Belum tepat";}
+  return '<section class="'+cls+'"><h2>'+head+'</h2><p class="key">Kunci jawaban: <b>'+keyTxt+'</b></p><p>'+it.e+'</p></section>';
+}
+
+function vBar(it,s){
+  var i=st.cur,n=i+1,last=i===TOTAL-1,rev=st.done;
+  var prev='<button class="btn sq" data-act="prev" aria-label="Soal sebelumnya"'+(i===0?" disabled":"")+'>‹</button>';
+  var mid,pri;
+  if(rev){
+    mid='<button class="btn" data-act="toresult">Hasil</button>';
+    pri=last?'<button class="btn pri" data-act="toresult">Lihat hasil</button>':'<button class="btn pri" data-act="next">Lanjut ›</button>';
+  }else if(!s.done){
+    mid='<button class="btn" data-act="hint"'+(st.hint[n]?" disabled":"")+'>Petunjuk</button>';
+    pri='<button class="btn pri" data-act="check"'+(hasSel(s.sel)?"":" disabled")+'>Periksa</button>';
+  }else{
+    mid='<button class="btn" data-act="hint" disabled>Petunjuk</button>';
+    pri='<button class="btn pri" data-act="next">'+(last?(ui.confirm==="fin"?"Ketuk lagi":"Selesai"):"Lanjut ›")+'</button>';
+  }
+  return '<div class="bar"><div class="gut"><div class="bar-in wrap">'+prev+mid+pri+'</div></div></div>';
+}
+
+function passRange(id){var a=[];DATA.forEach(function(d,i){if(d.tx===id)a.push(i+1);});return a.length>1?a[0]+"–"+a[a.length-1]:String(a[0]);}
+function vPass(id){
+  var p=PASS[id],kind=id==="B1"?"Iklan":id==="B2"?"Poster":"Teks";
+  return '<section class="pass" aria-label="Teks bacaan"><p class="pl">'+kind+' untuk soal nomor '+passRange(id)+'</p>'+
+    ((id==="A"||id==="C")?'<h3>'+p.t+'</h3>':'')+'<div class="pb">'+p.h+'</div></section>';
+}
+function vQuiz(){
+  var i=st.cur,n=i+1,it=DATA[i],s=qs(n),sec=SEC[it.t],rev=st.done;
+  var answered=answeredCount(),rem=st.endAt-Date.now();
+  var head='<header class="top"><div class="gut"><div class="top-in wrap">'+
+    '<button class="btn sm" data-act="drawer" aria-label="Buka daftar soal">Daftar</button>'+
+    '<div class="prog"><div class="prog-t"><b>Soal '+n+'</b> dari '+TOTAL+'</div>'+
+    '<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="'+TOTAL+'" aria-valuenow="'+answered+'" aria-label="Soal terjawab"><i style="width:'+(answered/TOTAL*100)+'%"></i></div></div>'+
+    (rev?'<div class="timer"><small>Mode</small><b style="font-size:1rem">Tinjauan</b></div>':
+      '<div id="tbox" class="timer'+tcls(rem)+'"><small>Sisa waktu</small><b id="timer">'+fmt(rem)+'</b></div>')+
+    '</div></div></header>';
+  var m='<main class="gut"><div class="wrap">';
+  if(ui.confirm==="fin"&&!rev)m+='<p class="note" role="status">Masih ada '+(TOTAL-answered)+' soal belum dijawab. Ketuk Selesai sekali lagi untuk mengakhiri.</p>';
+  m+='<article class="card q"><div class="chip">'+sec.c+' · '+sec.n+'</div><p class="tip">'+it.tp+' · '+sec.tip+'</p>'+(it.tx?vPass(it.tx):'')+'<p class="qt">'+it.q+'</p>'+
+    vOpts(it,s)+
+    (st.hint[n]&&!s.done?'<div class="hint" id="hintbox" role="note"><b>Petunjuk:</b> '+it.h+'</div>':'')+
+    '<div aria-live="polite">'+vFb(it,s)+'</div></article></div></main>';
+  return head+m+vBar(it,s);
+}
+
+function counts(){
+  var sec={pg:{ok:0,n:0},mcma:{ok:0,n:0},bs:{ok:0,n:0}},tot=0;
+  DATA.forEach(function(it,i){var a=st.ans[i+1];sec[it.t].n++;if(a&&a.ok){sec[it.t].ok++;tot++;}});
+  return {sec:sec,tot:tot};
+}
+function resultText(){
+  var c=counts();
+  return "Latihan PSAS PJOK Kelas VIII\nNama: "+st.name+(st.kelas?"\nKelas: "+st.kelas:"")+
+    "\nNilai: "+(c.tot*2)+" ("+c.tot+" dari "+TOTAL+" soal benar)\nWaktu: "+fmtDur(st.endedAt-st.startAt)+
+    "\nPetunjuk dipakai: "+Object.keys(st.hint).length+" soal";
+}
+function vResult(){
+  var c=counts(),answered=answeredCount(),hints=Object.keys(st.hint).length;
+  var date=new Date(st.startAt).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  var rows="";
+  ["pg","mcma","bs"].forEach(function(t){
+    var r=c.sec[t];
+    rows+='<div class="row"><div><span>'+SEC[t].c+' · '+SEC[t].n+'</span><b>'+r.ok+' / '+r.n+'</b></div><div class="meter"><i class="ok" style="width:'+(r.ok/r.n*100)+'%"></i></div></div>';
+  });
+  return '<main class="gut res"><div class="wrap">'+
+    '<p class="eyebrow">Hasil latihan</p>'+
+    '<p class="who"><b>'+esc(st.name)+'</b>'+(st.kelas?' · '+esc(st.kelas):'')+' · '+date+'</p>'+
+    '<div class="card"><div class="score"><b>'+(c.tot*2)+'</b><span>dari 100</span></div>'+
+    '<p>'+c.tot+' dari '+TOTAL+' soal benar</p></div>'+
+    '<div class="card rows">'+rows+'</div>'+
+    '<div class="card rows"><h3>Per bab</h3>'+babRows()+'</div>'+
+    '<div class="card rows">'+
+      '<div class="row"><div><span>Waktu pengerjaan</span><b>'+fmtDur(st.endedAt-st.startAt)+'</b></div></div>'+
+      '<div class="row"><div><span>Tidak dijawab</span><b>'+(TOTAL-answered)+' soal</b></div></div>'+
+      '<div class="row"><div><span>Petunjuk dipakai</span><b>'+hints+' soal</b></div></div>'+
+      (st.reason==="time"?'<p><span class="badge">Waktu habis</span></p>':'')+
+    '</div>'+
+    '<div class="card"><h3>Tinjau jawaban dan penjelasan</h3>'+palette()+'</div>'+
+    '<div class="acts">'+
+      '<button class="btn pri big" data-act="review">Tinjau dari soal 1</button>'+
+      '<button class="btn big" data-act="copy">Salin hasil</button>'+
+      (ui.copyFail?'<textarea class="copybox" id="cbox" readonly aria-label="Teks hasil">'+esc(resultText())+'</textarea>':'')+
+      '<button class="btn big" data-act="restart">'+(ui.confirm==="rs"?"Ketuk lagi untuk mengulang":"Kerjakan ulang")+'</button>'+
+    '</div></div></main>';
+}
+
+var BAB={1:"Bab I · Mengefektifkan gerak",2:"Bab II · Konsep gerak",3:"Bab III · Strategi gerak",4:"Bab IV · Modifikasi dan fair play",5:"Bab V · Alam untuk aktivitas jasmani",6:"Bab VI · Gizi dan makanan"};
+function babRows(){
+  var r={1:{ok:0,n:0},2:{ok:0,n:0},3:{ok:0,n:0},4:{ok:0,n:0},5:{ok:0,n:0},6:{ok:0,n:0}};
+  DATA.forEach(function(it,i){var a=st.ans[i+1];r[it.b].n++;if(a&&a.ok)r[it.b].ok++;});
+  var o="";
+  [1,2,3,4,5,6].forEach(function(b){o+='<div class="row"><div><span>'+BAB[b]+'</span><b>'+r[b].ok+' / '+r[b].n+'</b></div><div class="meter"><i class="ok" style="width:'+(r[b].ok/r[b].n*100)+'%"></i></div></div>';});
+  return o;
+}
+function palette(){
+  var g="";
+  ["pg","mcma","bs"].forEach(function(t){
+    g+='<h3 style="margin-top:1rem">'+SEC[t].c+' · '+SEC[t].n+'</h3><div class="pal">';
+    DATA.forEach(function(it,i){
+      if(it.t!==t)return;
+      var n=i+1,a=st.ans[n];
+      var c="pn"+(a?(a.ok?" ok":" bad"):(hasSel(st.pend[n])?" sel":""))+(st.view==="quiz"&&i===st.cur?" cur":"");
+      var mark=a?(a.ok?"✓":"✕"):"";
+      var lab="Soal "+n+(a?(a.ok?", benar":", salah"):", belum dijawab");
+      g+='<button class="'+c+'" data-act="goto" data-n="'+i+'" aria-label="'+lab+'"><span>'+n+'</span>'+(mark?'<small aria-hidden="true">'+mark+'</small>':'')+'</button>';
+    });
+    g+='</div>';
+  });
+  return g;
+}
+
+function vDrawer(){
+  if(!ui.drawer||st.view==="start")return "";
+  var answered=answeredCount();
+  var seg=function(act,val,cur,label){return '<button class="btn" data-act="'+act+'" data-v="'+val+'" aria-pressed="'+(cur===val?"true":"false")+'">'+label+'</button>';};
+  return '<div class="scrim" data-act="closeDrawer"></div>'+
+  '<aside class="drawer gut" role="dialog" aria-modal="true" aria-label="Daftar soal"><div class="d-in">'+
+    '<div class="d-head"><h2>Daftar soal</h2><button class="btn sm" data-act="closeDrawer">Tutup</button></div>'+
+    '<p class="fine" style="font-size:.95rem;color:var(--muted)">Terjawab '+answered+' dari '+TOTAL+'</p>'+
+    '<div class="legend"><span>✓ benar</span><span>✕ salah</span><span>Garis tebal: soal ini</span></div>'+
+    '<div>'+palette()+'</div>'+
+    '<div><h3>Ukuran huruf</h3><div class="seg">'+seg("font","-1",String(st.font),"Kecil")+seg("font","0",String(st.font),"Sedang")+seg("font","1",String(st.font),"Besar")+'</div></div>'+
+    '<div><h3>Tema</h3><div class="seg">'+seg("theme","auto",st.theme,"Otomatis")+seg("theme","light",st.theme,"Terang")+seg("theme","dark",st.theme,"Gelap")+'</div></div>'+
+    (st.done?'':'<button class="btn big" data-act="finish">'+(ui.confirm==="fin"?"Ketuk lagi untuk selesai":"Selesaikan sekarang")+'</button>')+
+  '</div></aside>';
+}
+
+function render(keep){
+  var y=window.scrollY;
+  var html=st.view==="start"?vStart():st.view==="result"?vResult():vQuiz();
+  html+=vDrawer();
+  app.innerHTML=html;
+  document.body.style.overflow=ui.drawer&&st.view!=="start"?"hidden":"";
+  if(keep)window.scrollTo(0,y);
+  if(focusSel){var f=app.querySelector(focusSel);if(f){try{f.focus({preventScroll:true});}catch(e){}}focusSel=null;}
+  if(scrollTo){var t=app.querySelector(scrollTo);if(t){try{t.scrollIntoView({block:"nearest"});}catch(e){}}scrollTo=null;}
+}
+
+/* ---------- alur ---------- */
+function startQuiz(){
+  var nm=st.name.trim();
+  if(!nm){ui.err="Isi nama dulu sebelum mulai.";render();var el=document.getElementById("nama");if(el)el.focus();return;}
+  ui.err="";st.name=nm;st.view="quiz";st.startAt=Date.now();st.endAt=st.startAt+LIMIT;st.endedAt=0;
+  st.cur=0;st.ans={};st.pend={};st.hint={};st.done=false;st.reason="";
+  save();render();window.scrollTo(0,0);
+}
+function finish(reason){
+  if(st.done)return;
+  Object.keys(st.pend).forEach(function(n){
+    var sel=st.pend[n];
+    if(hasSel(sel)&&!st.ans[n])st.ans[n]={sel:sel,ok:grade(DATA[n-1],sel)};
+  });
+  st.pend={};st.done=true;st.reason=reason;st.endedAt=Math.min(Date.now(),st.endAt);st.view="result";
+  ui.drawer=false;ui.confirm=null;ui.copyFail=false;
+  save();render();window.scrollTo(0,0);
+}
+function askFinish(){
+  var un=TOTAL-answeredCount();
+  if(un>0&&ui.confirm!=="fin"){ui.confirm="fin";render(true);return;}
+  finish("manual");
+}
+function tick(){
+  if(st.view!=="quiz"||st.done)return;
+  var rem=st.endAt-Date.now();
+  var el=document.getElementById("timer"),box=document.getElementById("tbox");
+  if(el)el.textContent=fmt(rem);
+  if(box)box.className="timer"+tcls(rem);
+  if(rem<=0)finish("time");
+}
+
+app.addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]");
+  if(!el||el.disabled)return;
+  var act=el.getAttribute("data-act"),n=st.cur+1,it=DATA[st.cur];
+  if(act!=="next"&&act!=="finish"&&act!=="restart")ui.confirm=null;
+  switch(act){
+    case "pick":
+      if(st.done||st.ans[n])break;
+      var v=el.getAttribute("data-v");
+      if(it.t==="mcma"){
+        var cur=(st.pend[n]||[]).slice(),k=cur.indexOf(v);
+        if(k>=0)cur.splice(k,1);else cur.push(v);
+        cur.sort();st.pend[n]=cur;
+      }else st.pend[n]=v;
+      focusSel='[data-act="pick"][data-v="'+v+'"]';
+      save();render(true);break;
+    case "check":
+      var sel=st.pend[n];
+      if(!hasSel(sel)||st.ans[n]||st.done)break;
+      st.ans[n]={sel:sel,ok:grade(it,sel)};delete st.pend[n];
+      focusSel='[data-act="next"]';scrollTo=".fb";
+      save();render(true);break;
+    case "hint":
+      if(st.hint[n]||st.ans[n]||st.done)break;
+      st.hint[n]=true;scrollTo="#hintbox";save();render(true);break;
+    case "prev":
+      if(st.cur>0){st.cur--;save();render();window.scrollTo(0,0);}break;
+    case "next":
+      if(st.cur<TOTAL-1){st.cur++;save();render();window.scrollTo(0,0);}
+      else if(!st.done)askFinish();
+      else{st.view="result";render();window.scrollTo(0,0);}
+      break;
+    case "goto":
+      st.cur=parseInt(el.getAttribute("data-n"),10);ui.drawer=false;st.view="quiz";save();render();window.scrollTo(0,0);break;
+    case "drawer":ui.drawer=true;focusSel='.drawer [data-act="closeDrawer"].btn';render(true);break;
+    case "closeDrawer":ui.drawer=false;ui.confirm=null;render(true);break;
+    case "font":st.font=parseInt(el.getAttribute("data-v"),10);applySettings();save();render(true);break;
+    case "theme":st.theme=el.getAttribute("data-v");applySettings();save();render(true);break;
+    case "finish":askFinish();break;
+    case "toresult":st.view="result";ui.drawer=false;save();render();window.scrollTo(0,0);break;
+    case "review":st.cur=0;st.view="quiz";save();render();window.scrollTo(0,0);break;
+    case "copy":
+      var txt=resultText();
+      var fail=function(){ui.copyFail=true;render(true);var b=document.getElementById("cbox");if(b){b.focus();b.select();}};
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){ui.copyFail=false;var b=el;b.textContent="Tersalin";setTimeout(function(){if(b.isConnected)b.textContent="Salin hasil";},2000);},fail);
+        }else fail();
+      }catch(err){fail();}
+      break;
+    case "restart":
+      if(ui.confirm!=="rs"){ui.confirm="rs";render(true);break;}
+      ui.confirm=null;ui.copyFail=false;st=fresh({name:st.name,kelas:st.kelas,font:st.font,theme:st.theme});
+      save();render();window.scrollTo(0,0);break;
+  }
+});
+app.addEventListener("input",function(e){
+  if(e.target.id==="nama"){st.name=e.target.value;save();}
+  else if(e.target.id==="kelas"){st.kelas=e.target.value;save();}
+});
+app.addEventListener("submit",function(e){e.preventDefault();startQuiz();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ui.drawer){ui.drawer=false;render(true);}});
+document.addEventListener("visibilitychange",tick);
+setInterval(tick,1000);
+
+applySettings();
+if(st.view==="quiz"&&!st.done&&Date.now()>=st.endAt)finish("time");else render();
+})();
+</script>
+
+</body></html>
